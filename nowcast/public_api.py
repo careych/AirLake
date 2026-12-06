@@ -17,7 +17,7 @@ from datetime import UTC, datetime
 from urllib.parse import parse_qs, urlencode
 
 from final_demo.lambda_api import reply
-from live_data.contract import ACCOUNT, BUCKET
+from live_data.contract import ACCOUNT, BUCKET, SITE_APP
 from nowcast import history, rolling_api
 
 LICENSED_HISTORY = {
@@ -37,8 +37,8 @@ HISTORY_KEYS = {
     "format",
 }
 ORIGINS = {
-    "https://public.dhyvgpdsnj4zi.amplifyapp.com",
-    "https://demo.dhyvgpdsnj4zi.amplifyapp.com",
+    f"https://public.{SITE_APP}.amplifyapp.com",
+    f"https://demo.{SITE_APP}.amplifyapp.com",
 }
 CURRENT_KEY = "nowcast/v1/current.json"
 ARCHIVE = "/v1/archive/september-2026"

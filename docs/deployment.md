@@ -35,3 +35,32 @@ runs a read-only preflight first and writes one receipt per change to
    (Amplify job 7) and `scripts/release_bot_fix.py` (alert policy fix).
 
 Re-running the Glue job or any release needs a new plan.
+
+## Redeploy into another account
+
+AWS closed the original account (701364614078) in late November 2026 when its
+Free plan credits ran out. On 30 November the final state was rebuilt in a
+second account and removed again on 6 December after grading.
+
+- **Configuration.** `AIRLAKE_ACCOUNT`, `AIRLAKE_PROFILE` and `AIRLAKE_SITE_APP`
+  select the account, CLI profile and Amplify app; without them the code keeps
+  the original values. The Lambdas receive the same variables.
+- **Foundation.** `infra/00-bootstrap` (budgets) and `infra/10-foundation`
+  (buckets, Glue databases, Athena workgroup `airlake`, SNS, CloudWatch, a VPC
+  with gateway endpoints only), with remote state in a private, versioned S3
+  bucket. `infra/20-compute` (EC2, ALB, Trino, Kafka) was not applied.
+- **Rebuild.** `python -m scripts.redeploy` runs, in order: `check`, `plan`,
+  `jars`, `app`, `lakehouse`, `private-api`, `history`, `live`, `bot`, `site`,
+  `schedules`, `verify`; `contain` disables both schedules. Write steps need
+  the plan hash and keep receipts outside Git. The rolling history was rebuilt
+  from the upstream sources with `scripts/backfill_history.py`.
+- **Glue blocked.** The new account was refused `glue:CreateJob` ("Account …
+  is denied access"). The same `historical/glue_job.execute` ran once on a
+  local Spark 3.5 session with Iceberg 1.12 against the S3 warehouse and the
+  Glue Data Catalog (execution `LOCAL_SPARK_AWS`), and Athena checked every
+  hourly and daily row as before. Hourly rows matched the 15 November Glue run
+  exactly; 12 daily means differed only in the 15th significant digit
+  (floating-point summation order).
+- **Teardown.** Schedules disabled and functions set to concurrency 0, then
+  all application resources deleted, both Terraform stacks destroyed and the
+  state bucket removed.

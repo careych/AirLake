@@ -19,6 +19,7 @@ from live_data.contract import (
     MAX_RECORDS,
     NAME,
     PREFIX,
+    PROFILE,
     REGION,
     RUN,
     SECRET_NAME,
@@ -48,7 +49,7 @@ def clients():
 
     if any(k.startswith("AWS_ENDPOINT_URL") for k in os.environ):
         raise ValueError("Custom endpoints forbidden")
-    s = boto3.Session(profile_name="airlake", region_name=REGION)
+    s = boto3.Session(profile_name=PROFILE, region_name=REGION)
     c = Config(retries={"total_max_attempts": 1}, connect_timeout=5, read_timeout=210)
     return {n: s.client(n, config=c) for n in SERVICES}
 

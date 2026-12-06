@@ -2,14 +2,19 @@
 
 import hashlib
 import json
+import os
 import re
 from datetime import UTC, datetime, timedelta
 
 from ingestion.openaq import finite, utc
 
-ACCOUNT = "701364614078"
+# A redeploy into another account sets AIRLAKE_ACCOUNT (and the matching CLI
+# profile and Amplify app); the defaults are the original deployment.
+ACCOUNT = os.environ.get("AIRLAKE_ACCOUNT", "701364614078")
 REGION = "ap-southeast-2"
-BUCKET = "airlake-701364614078-lake"
+BUCKET = f"airlake-{ACCOUNT}-lake"
+PROFILE = os.environ.get("AIRLAKE_PROFILE", "airlake")
+SITE_APP = os.environ.get("AIRLAKE_SITE_APP", "dhyvgpdsnj4zi")
 RUN = "20261114_9e2c740b"
 NAME = "airlake-live-" + RUN
 PREFIX = "live-demo/" + RUN + "/"

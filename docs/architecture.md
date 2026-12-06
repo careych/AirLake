@@ -85,7 +85,7 @@ fit the data volume (two public sensors) and the remaining time better.
 | SNS + SQS alert transport | SQS with a DLQ; SNS was used in the staging alert pipeline |
 | Hourly AQI for residents | PM2.5 in µg/m³ with time, freshness and completeness |
 | Source polling about every 5 minutes | every 15 minutes; freshness is judged per source from the observation time |
-| Terraform, CI | Terraform stacks and a CI workflow were written and tested on the `khue` branch; the final release uses the scripted releases described below |
+| Terraform, CI | Terraform stacks and a CI workflow were written and tested on the `khue` branch; the November releases used the scripted releases described below, and the redeploy used the `infra/00-bootstrap` and `infra/10-foundation` stacks |
 
 ### Earlier AWS work kept in the repository
 

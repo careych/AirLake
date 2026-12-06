@@ -8,11 +8,21 @@ rolling history of them, shows a clearly labelled model estimate for every
 phường/xã, sends Telegram threshold alerts and offers the data through a
 public read-only API.
 
-| | |
+## Status
+
+The project is finished and no longer deployed. It ran on AWS from October to
+mid-November 2026. AWS closed that account in late November when its Free plan
+credits ran out; for grading, the same code was redeployed on 30 November 2026
+into a second account with `scripts/redeploy.py`
+([details](docs/deployment.md#redeploy-into-another-account)), and that
+deployment was removed on 6 December 2026. The addresses below no longer
+serve data; screenshots of the running system are in the course report.
+
+| | Last address |
 |---|---|
-| Website | https://public.dhyvgpdsnj4zi.amplifyapp.com |
-| Data API | https://npe6uhbknh4qojnmylv3w436mi0epxfb.lambda-url.ap-southeast-2.on.aws/v1 |
-| Telegram bot | https://t.me/AirLakeHanoiBot |
+| Website | https://public.d42dpofej5g31.amplifyapp.com (first release: https://public.dhyvgpdsnj4zi.amplifyapp.com) |
+| Data API | https://zhgl3uolmqpsyf65wfcej7obhq0inehx.lambda-url.ap-southeast-2.on.aws/v1 |
+| Telegram bot | https://t.me/AirLakeHanoiBot (no backend since 6 December 2026) |
 
 ## Features
 

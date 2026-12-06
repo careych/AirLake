@@ -100,7 +100,7 @@ def load(store, environment):
     proof = json.loads(evidence)
     p = value["provenance"]
     if (
-        p["execution"] != "AWS_GLUE"
+        p["execution"] not in ("AWS_GLUE", "LOCAL_SPARK_AWS")
         or proof.get("export_sha256") != expected
         or proof.get("hourly_all_rows_match") != "PASS"
         or proof.get("daily_all_rows_match") != "PASS"

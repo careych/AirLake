@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 from final_demo.control import Receipt, absent
-from live_data.contract import ACCOUNT, BUCKET, REGION, sha
+from live_data.contract import ACCOUNT, BUCKET, PROFILE, REGION, sha
 from nowcast.public_api import CURRENT_KEY, ORIGINS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -293,7 +293,7 @@ def clients():
     import boto3
     from botocore.config import Config
 
-    s = boto3.Session(profile_name="airlake", region_name=REGION)
+    s = boto3.Session(profile_name=PROFILE, region_name=REGION)
     cfg = Config(retries={"total_max_attempts": 1}, connect_timeout=5, read_timeout=70)
     return {
         n: s.client(n, config=cfg)

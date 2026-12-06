@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 from final_demo.control import Receipt, absent
-from live_data.contract import ACCOUNT, BUCKET, REGION, sha
+from live_data.contract import ACCOUNT, BUCKET, PROFILE, REGION, sha
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "airlake-telegram-20261115"
@@ -257,7 +257,7 @@ def clients():
     import boto3
     from botocore.config import Config
 
-    s = boto3.Session(profile_name="airlake", region_name=REGION)
+    s = boto3.Session(profile_name=PROFILE, region_name=REGION)
     cfg = Config(retries={"total_max_attempts": 1}, connect_timeout=5, read_timeout=40)
     return {
         n: s.client(n, config=cfg)
@@ -639,7 +639,7 @@ def e2e_check():
     import boto3
 
     table = (
-        boto3.Session(profile_name="airlake", region_name=REGION)
+        boto3.Session(profile_name=PROFILE, region_name=REGION)
         .resource("dynamodb")
         .Table(TABLE)
     )

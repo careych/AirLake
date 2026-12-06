@@ -10,9 +10,9 @@ from urllib.parse import urlsplit
 
 from citizen.hosting import HEADERS, HEADERS_PREVIOUS, NAME, clients, zip_site
 from final_demo.control import Receipt
-from live_data.contract import ACCOUNT, REGION, sha
+from live_data.contract import ACCOUNT, REGION, SITE_APP, sha
 
-APP = "dhyvgpdsnj4zi"
+APP = SITE_APP
 DOMAIN = APP + ".amplifyapp.com"
 
 

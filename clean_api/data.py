@@ -3,12 +3,13 @@
 import hashlib
 import json
 import math
+import os
 import re
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
 
-ACCOUNT = "701364614078"
+ACCOUNT = os.environ.get("AIRLAKE_ACCOUNT", "701364614078")
 REGION = "ap-southeast-2"
 DATABASE = "airlake_it2_20261108_37179997ad2b42959f4387637e003ab8_gold"
 FACT_SNAPSHOT = "2020624562194805942"

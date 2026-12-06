@@ -60,7 +60,7 @@ def build(
         or evidence["snapshots_after"] != provenance["snapshots"]
     ):
         raise ValueError("Backfill verification/source hashes mismatch")
-    cloud = provenance["execution"] == "AWS_GLUE"
+    cloud = provenance["execution"] in ("AWS_GLUE", "LOCAL_SPARK_AWS")
     if not cloud:
         if not allow_local_preview or provenance["execution"] != "LOCAL_ISOLATED_SPARK":
             raise ValueError(

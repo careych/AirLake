@@ -1,10 +1,11 @@
 """Vietnamese bot texts and inline keyboards. No internal terms, no safety promises."""
 
+import os
 from datetime import timedelta
 
 from ingestion.openaq import utc
 
-SITE = "https://public.dhyvgpdsnj4zi.amplifyapp.com/"
+SITE = f"https://public.{os.environ.get('AIRLAKE_SITE_APP', 'dhyvgpdsnj4zi')}.amplifyapp.com/"
 VIETNAM = timedelta(hours=7)
 STATIONS = {
     6123215: "Gia Lâm · Ocean Park",

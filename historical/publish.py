@@ -9,7 +9,7 @@ from pathlib import Path
 from citizen import release
 from final_demo.control import Receipt, absent
 from historical.build import build
-from live_data.contract import ACCOUNT, BUCKET, NAME, REGION, sha
+from live_data.contract import ACCOUNT, BUCKET, NAME, PROFILE, REGION, sha
 
 API = NAME + "-api"
 POLICY = "HistoricalResearch20261115"  # run 1's HistoricalResearch20261114 is kept
@@ -286,7 +286,7 @@ def signed_getter(function_url):
     from botocore.auth import SigV4Auth
     from botocore.awsrequest import AWSRequest
 
-    session = boto3.Session(profile_name="airlake", region_name=REGION)
+    session = boto3.Session(profile_name=PROFILE, region_name=REGION)
     http = requests.Session()
     http.trust_env = False
 

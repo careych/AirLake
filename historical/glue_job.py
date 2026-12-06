@@ -16,7 +16,13 @@ from historical.analytics import summarize
 def execute(spark, values, audit, database, catalog="history", execution="AWS_GLUE"):
     if not re.fullmatch(r"airlake_history_[0-9]{8}_[a-f0-9]{8}", database):
         raise ValueError("Historical namespace allowlist")
-    if catalog != "history" or execution not in ("AWS_GLUE", "LOCAL_ISOLATED_SPARK"):
+    # LOCAL_SPARK_AWS: the same job on a local Spark session writing to the S3
+    # warehouse and Glue Data Catalog, for accounts where Glue jobs are blocked.
+    if catalog != "history" or execution not in (
+        "AWS_GLUE",
+        "LOCAL_SPARK_AWS",
+        "LOCAL_ISOLATED_SPARK",
+    ):
         raise ValueError("Unexpected execution scope")
     if (
         spark.conf.get("spark.sql.session.timeZone") != "UTC"
@@ -224,19 +230,21 @@ def main():
         ],
     )
     bucket, prefix = args["history_bucket"], args["history_prefix"]
-    if bucket != "airlake-701364614078-lake" or not re.fullmatch(
+    owner = re.fullmatch(r"airlake-([0-9]{12})-lake", bucket)
+    if not owner or not re.fullmatch(
         r"historical-demo/2026111[45]_[a-f0-9]{8}/", prefix
     ):
         raise ValueError("AWS output scope rejected")
+    account = owner.group(1)
     c = Config(retries={"total_max_attempts": 1})
     s = boto3.Session(region_name="ap-southeast-2")
     s3 = s.client("s3", config=c)
-    if s.client("sts", config=c).get_caller_identity()["Account"] != "701364614078":
+    if s.client("sts", config=c).get_caller_identity()["Account"] != account:
         raise ValueError("Wrong AWS account")
 
     def read(suffix):
         return s3.get_object(
-            Bucket=bucket, Key=prefix + suffix, ExpectedBucketOwner="701364614078"
+            Bucket=bucket, Key=prefix + suffix, ExpectedBucketOwner=account
         )["Body"].read()
 
     manifest = read("inputs/manifest.json")
@@ -282,7 +290,7 @@ def main():
             Key=prefix + "outputs/" + name,
             Body=json.dumps(value, sort_keys=True, allow_nan=False).encode(),
             ContentType="application/json",
-            ExpectedBucketOwner="701364614078",
+            ExpectedBucketOwner=account,
         )
     print(
         json.dumps(

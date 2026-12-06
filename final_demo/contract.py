@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from clean_api.data import ACCOUNT, REGION, Dataset
 from clean_api.verify import same_rows
 
-BUCKET = "airlake-701364614078-lake"
+BUCKET = f"airlake-{ACCOUNT}-lake"
 SOURCE_RUN = "20261108_37179997ad2b42959f4387637e003ab8"
 SOURCE_ROOT = f"integration-real/{SOURCE_RUN}/warehouse/"
 SOURCES = {

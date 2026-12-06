@@ -611,7 +611,7 @@
       $('api-docs').href = API + '/v1'; $('api-docs').textContent = API + '/v1';
       $('api-examples').textContent = [`${API}/v1/stations`, `${API}/v1/history?station_id=6123215`, `${API}/v1/history?station_id=99385&start=2026-11-01&end=2026-11-15&granularity=daily&format=csv`, `${API}/v1/now`].join('\n');
     }
-    $('archive-export').replaceChildren('Bản xuất 720 giờ của trạm Gia Lâm trong tháng 9/2026, đã chạy qua AWS Glue (Iceberg) và được Athena kiểm tra lại từng dòng; dùng để đối chiếu kỹ thuật. Bản này ghi mỗi giờ theo mốc cuối giờ của OpenAQ (dòng 01:00 là trung bình 00:00–01:00), nên nó gồm giờ 23:00–24:00 ngày 31/8 và thiếu giờ 23:00–24:00 ngày 30/9. Cột aqi là phép tính nội bộ để kiểm tra pipeline, không phải VN_AQI và không dùng để đánh giá sức khỏe. Số liệu theo giờ ở trang Lịch sử đã dùng đúng đầu giờ. ', API ? el('a', {href: `${API}/v1/archive/september-2026?format=csv&limit=1000`, text: 'Tải CSV'}) : '');
+    $('archive-export').replaceChildren('Bản xuất 720 giờ của trạm Gia Lâm trong tháng 9/2026, đã chạy qua Spark thành bảng Iceberg trên AWS (S3, Glue Data Catalog) và được Athena kiểm tra lại từng dòng; dùng để đối chiếu kỹ thuật. Bản này ghi mỗi giờ theo mốc cuối giờ của OpenAQ (dòng 01:00 là trung bình 00:00–01:00), nên nó gồm giờ 23:00–24:00 ngày 31/8 và thiếu giờ 23:00–24:00 ngày 30/9. Cột aqi là phép tính nội bộ để kiểm tra pipeline, không phải VN_AQI và không dùng để đánh giá sức khỏe. Số liệu theo giờ ở trang Lịch sử đã dùng đúng đầu giờ. ', API ? el('a', {href: `${API}/v1/archive/september-2026?format=csv&limit=1000`, text: 'Tải CSV'}) : '');
     const t = $('datasets');
     try {
       const st = API ? await getJSON(API + '/v1/stations', 300000) : null;
